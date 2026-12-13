@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#18212f" />
+    <link rel="icon" href="data:," />
+    <title>Friction Lab – Phòng thí nghiệm lực ma sát</title>
+    <script type="module" crossorigin src="/FrictionLab/assets/index-D99xzCx9.js"></script>
+    <link rel="stylesheet" crossorigin href="/FrictionLab/assets/index-DkiINPrR.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="shell header-content">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true"><i></i></span>
+          <div>
+            <h1>Friction Lab</h1>
+            <p>Phòng thí nghiệm lực ma sát</p>
+          </div>
+        </div>
+        <div class="header-status">
+          <p id="graphics-status" class="graphics-status" data-state="loading" role="status">Đang khởi tạo…</p>
+          <p class="fps"><span>FPS</span><span id="fps-value" class="fps-value">—</span></p>
+          <label class="quality-control"><span>Đồ họa</span><select id="graphics-quality" aria-label="Chất lượng đồ họa">
+            <option value="low">Thấp</option><option value="medium" selected>Trung bình</option><option value="high">Cao</option>
+          </select></label>
+          <button type="button" class="lab-button data-open" id="open-data">Dữ liệu thực nghiệm</button>
+        </div>
+      </div>
+    </header>
+
+    <p id="data-save-feedback" class="data-toast" role="status" hidden></p>
+    <dialog id="data-workspace" class="data-workspace" aria-labelledby="data-title"></dialog>
+    <button type="button" class="lab-button presentation-exit" id="presentation-exit" hidden>Thoát trình chiếu</button>
+
+    <nav id="station-bar" class="station-bar" aria-label="Chọn bàn thí nghiệm" hidden>
+      <div id="station-picker" class="shell station-picker"></div>
+    </nav>
+
+    <main id="lab-layout" class="lab-layout">
+      <section id="viewport" class="viewport" data-view="overview" aria-label="Phòng thí nghiệm">
+        <canvas id="scene-canvas" aria-label="Phòng thí nghiệm 3D có bốn bàn" aria-describedby="controls-hint" tabindex="-1"></canvas>
+        <div id="station-view" class="station-view" aria-live="polite" hidden>
+          <span id="station-view-number" class="station-view-number"></span>
+          <div>
+            <h2 id="station-view-name"></h2>
+            <p id="station-view-description"></p>
+          </div>
+        </div>
+        <div id="table-tooltip" class="table-tooltip" aria-hidden="true" hidden></div>
+        <p id="graphics-error" class="graphics-error" role="alert" hidden></p>
+        <noscript>Hãy bật JavaScript để mở phòng thí nghiệm 3D.</noscript>
+        <button id="static-open" class="lab-button static-open" type="button" aria-controls="static-panel" hidden>Mở điều khiển Bàn 01</button>
+        <button id="kinetic-open" class="lab-button static-open" type="button" aria-controls="kinetic-panel" hidden>Mở điều khiển Bàn 02</button>
+        <button id="rolling-open" class="lab-button static-open" type="button" aria-controls="rolling-panel" hidden>Mở điều khiển Bàn 03</button>
+        <button id="comparison-open" class="lab-button static-open" type="button" aria-controls="comparison-panel" hidden>Mở điều khiển Bàn 04</button>
+      </section>
+      <aside id="static-panel" class="static-panel" aria-label="Điều khiển ma sát nghỉ" hidden></aside>
+      <aside id="kinetic-panel" class="static-panel" aria-label="Điều khiển ma sát trượt" hidden></aside>
+      <aside id="rolling-panel" class="static-panel" aria-label="Điều khiển ma sát lăn" hidden></aside>
+      <aside id="comparison-panel" class="static-panel" aria-label="Điều khiển so sánh tổng hợp" hidden></aside>
+    </main>
+
+    <footer class="app-footer">
+      <div class="shell footer-content">
+        <div id="controls-hint" class="controls-hint">
+          <ul class="desktop-controls">
+            <li><span>Bấm</span> Chọn bàn</li>
+            <li><span>Kéo chuột trái</span> Xoay</li>
+            <li><span>Cuộn</span> Thu phóng</li>
+            <li><span>Chuột phải</span> Dịch góc nhìn</li>
+          </ul>
+          <ul class="touch-controls">
+            <li><span>Chạm</span> Chọn bàn</li>
+            <li><span>Một ngón</span> Xoay</li>
+            <li><span>Chụm hai ngón</span> Thu phóng</li>
+            <li><span>Kéo hai ngón</span> Dịch góc nhìn</li>
+          </ul>
+        </div>
+        <div class="view-actions">
+          <select id="camera-preset" class="lab-button camera-preset" aria-label="Góc nhìn nhanh" hidden>
+            <option value="default">Góc mặc định</option><option value="side">Góc ngang</option>
+            <option value="top">Từ trên xuống</option><option value="detail">Góc chi tiết</option>
+          </select>
+          <button id="overview-view" class="overview-view" type="button" aria-keyshortcuts="Escape" disabled>
+            Toàn cảnh <kbd aria-hidden="true">Esc</kbd>
+          </button>
+          <button id="reset-view" class="reset-view" type="button" disabled>
+            <span aria-hidden="true">↺</span> Đặt lại góc nhìn
+          </button>
+          <button id="presentation-toggle" class="lab-button" type="button" aria-pressed="false">Trình chiếu</button>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>
