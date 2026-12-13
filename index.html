@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#18212f" />
     <link rel="icon" href="data:," />
     <title>Friction Lab – Phòng thí nghiệm lực ma sát</title>
-    <script type="module" crossorigin src="/FrictionLab/assets/index-D99xzCx9.js"></script>
-    <link rel="stylesheet" crossorigin href="/FrictionLab/assets/index-DkiINPrR.css">
+    <script type="module" crossorigin src="/FrictionLab/assets/index-Dpb9xXKk.js"></script>
+    <link rel="stylesheet" crossorigin href="/FrictionLab/assets/index-BKR6gyWw.css">
   </head>
   <body>
     <header class="app-header">
@@ -25,6 +25,7 @@
           <label class="quality-control"><span>Đồ họa</span><select id="graphics-quality" aria-label="Chất lượng đồ họa">
             <option value="low">Thấp</option><option value="medium" selected>Trung bình</option><option value="high">Cao</option>
           </select></label>
+          <button type="button" class="lab-button data-open" id="open-guide" data-guide-open="welcome" aria-haspopup="dialog">Hướng dẫn</button>
           <button type="button" class="lab-button data-open" id="open-data">Dữ liệu thực nghiệm</button>
         </div>
       </div>
@@ -32,6 +33,7 @@
 
     <p id="data-save-feedback" class="data-toast" role="status" hidden></p>
     <dialog id="data-workspace" class="data-workspace" aria-labelledby="data-title"></dialog>
+    <dialog id="lab-guide" aria-labelledby="lab-guide-title"></dialog>
     <button type="button" class="lab-button presentation-exit" id="presentation-exit" hidden>Thoát trình chiếu</button>
 
     <nav id="station-bar" class="station-bar" aria-label="Chọn bàn thí nghiệm" hidden>
