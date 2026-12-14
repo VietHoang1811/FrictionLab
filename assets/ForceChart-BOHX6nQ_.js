@@ -1,0 +1,1 @@
+import{t as e}from"./LiveChart-G2LyDwbM.js";function t(t,n){let r=e(t),i=[{id:`block`,recorder:n}];return{refresh(e){r.refresh(i,`force`,e)},dispose:r.dispose}}export{t as createForceChart};
